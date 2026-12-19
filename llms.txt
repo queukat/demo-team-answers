@@ -1,0 +1,16 @@
+# Team Answers — Permission-Aware Enterprise Knowledge Prototype
+
+- Author: Yar Rychenkov (Principal / Senior Data & AI Platform Engineer)
+- LinkedIn: https://www.linkedin.com/in/yar-r-27865725b
+- GitHub: https://github.com/queukat
+- Live demo: https://yar-team-answers.pages.dev/
+
+## What this demonstrates
+- Pre-answer access-control and freshness filtering across multi-source enterprise knowledge (Notion, Google Drive, Slack).
+- Handling real enterprise RAG failure modes: role-based access rights (Sales vs Customer Success), superseded/outdated advice, and missing facts routed to review instead of hallucinated answers.
+- Full evidence provenance and pilot metrics tracking.
+
+## Key files
+- Logic & sample data: /app.js
+- Checks: /app.test.cjs
+- Notes: /README.md
