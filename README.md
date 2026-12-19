@@ -4,16 +4,29 @@
 [![Runtime](https://img.shields.io/badge/JavaScript-Vanilla%20ES-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](app.js)
 [![Tests](https://img.shields.io/badge/Tests-4%20passing-2EA043?style=flat-square&logo=node.js&logoColor=white)](app.test.cjs)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-0969DA?style=flat-square)](#run-locally)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-purple?style=flat-square)](LICENSE)
 
 A permission-aware enterprise knowledge and retrieval prototype across **Notion**, **Google Drive**, and **Slack** that enforces role-based access control, excludes superseded advice, and escalates missing facts instead of hallucinating.
 
 **[Try the Live Demo](https://yar-team-answers.pages.dev/)**
 
+## Why This Exists
+
+Enterprise Q&A assistants fail in predictable ways when deployed over shared company knowledge:
+1. **Permission leaks:** Naive RAG indexes all documents together and surfaces restricted customer contracts or private terms to unauthorized roles (e.g., Sales seeing Customer Success-only contracts).
+2. **Stale guidance:** Old Slack threads contradict updated handbook policies, causing employees to quote outdated terms.
+3. **Confident hallucinations:** When a fact (such as a verified hosting region) is missing from the corpus, models tend to guess instead of flagging the knowledge gap.
+
+This prototype demonstrates pre-answer role filtering, supersession rules, source-cited answers, and honest gap escalation tracked in real pilot metrics.
+
 ## Architecture & Key Features
 
-```
-Employee Question + Role ──▶ Pre-Answer Access Filter ──▶ Freshness & Supersession Check ──┬── Grounded Answer + Citation
-                                  (Sales vs CS)               (Current vs Outdated)       └── Missing Fact ──▶ Security Review
+```mermaid
+flowchart LR
+    Query["Employee Question + Role"] --> RBAC["Pre-Answer Access Filter (Sales vs CS)"]
+    RBAC --> Freshness["Freshness & Supersession Check"]
+    Freshness -->|"Grounded match"| Answer["Cited Answer + Source Provenance"]
+    Freshness -->|"No verified fact"| Escalate["Log Security Review + Pilot Blocker"]
 ```
 
 - **Role-Based Access Control (RBAC):** Filters synthetic enterprise documents by employee role before answer synthesis. Restricted customer contracts are hidden from *Sales* and only revealed when switching to *Customer Success*.
@@ -54,3 +67,7 @@ node --test app.test.cjs
 - [`styles.css`](styles.css) — Layout and responsive styling
 - [`functions/_middleware.js`](functions/_middleware.js) — Cloudflare Pages middleware
 - [`wrangler.toml`](wrangler.toml) — Cloudflare Pages configuration
+
+## License
+
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
